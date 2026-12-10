@@ -1,0 +1,81 @@
+
+// Select elements using DOM methods
+const form = document.getElementById("todoForm");
+const taskInput = document.querySelector("#taskInput");
+const taskList = document.getElementById("taskList");
+const errorText = document.querySelector("#errorText");
+const addTaskButton = document.getElementById("addTaskButton");
+const taskCount = document.querySelector("#taskCount");
+
+function updateTaskCount() {
+    const taskItems = document.querySelectorAll("#taskList li");
+    const count = taskItems.length;
+    taskCount.textContent = `${count} ${count === 1 ? "task" : "tasks"}`;
+}
+
+function createTaskText(text) {
+    const span = document.createElement("span");
+    span.textContent = text;
+    span.style.color = "blue";
+
+    span.addEventListener("click", function() {
+        const isDone = span.classList.toggle("done");
+        span.style.color = isDone ? "green" : "blue";
+    });
+
+    return span;
+}
+
+function handleAddTask(event) {
+    event.preventDefault();
+
+    const taskValue = taskInput.value.trim();
+
+    if (taskValue.length < 3) {
+        errorText.textContent = "Task must be at least 3 characters!";
+        return;
+    }
+
+    errorText.textContent = "";
+
+    const li = document.createElement("li");
+    let taskText = createTaskText(taskValue);
+
+    const deleteBtn = document.createElement("button");
+    deleteBtn.textContent = "Delete";
+    deleteBtn.type = "button";
+    deleteBtn.classList.add("deleteBtn");
+    deleteBtn.addEventListener("click", function() {
+        taskList.removeChild(li);
+        updateTaskCount();
+    });
+
+    const editBtn = document.createElement("button");
+    editBtn.textContent = "Edit";
+    editBtn.type = "button";
+    editBtn.classList.add("editBtn");
+    editBtn.addEventListener("click", function() {
+        const editedTask = document.createElement("span");
+        editedTask.textContent = `Edited: ${taskText.textContent}`;
+        editedTask.style.color = "blue";
+        editedTask.addEventListener("click", function() {
+            const isDone = editedTask.classList.toggle("done");
+            editedTask.style.color = isDone ? "green" : "blue";
+        });
+
+        li.replaceChild(editedTask, taskText);
+        taskText = editedTask;
+        editBtn.disabled = true;
+    });
+
+    li.appendChild(taskText);
+    li.appendChild(deleteBtn);
+    li.appendChild(editBtn);
+    taskList.appendChild(li);
+    taskInput.value = "";
+    taskInput.focus();
+    updateTaskCount();
+}
+
+form.addEventListener("submit", handleAddTask);
+addTaskButton.addEventListener("click", handleAddTask);

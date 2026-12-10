@@ -1,0 +1,62 @@
+
+body {
+    font-family: Arial, sans-serif;
+    padding: 30px;
+    background-color: #f4f4f4;
+    color: #333;
+}
+
+h1 {
+    color: #333;
+}
+
+label {
+    margin-right: 6px;
+}
+
+input {
+    padding: 10px;
+    width: 220px;
+    max-width: calc(100% - 24px);
+    box-sizing: border-box;
+}
+
+button {
+    padding: 10px;
+    margin-left: 10px;
+    cursor: pointer;
+}
+
+button:disabled {
+    cursor: default;
+    opacity: 0.65;
+}
+
+.error {
+    color: red;
+    min-height: 1.2em;
+}
+
+.done {
+    text-decoration: line-through;
+}
+
+li {
+    margin: 12px 0;
+}
+
+li span {
+    cursor: pointer;
+}
+
+.deleteBtn {
+    background-color: red;
+    color: white;
+    border: none;
+}
+
+.editBtn {
+    background-color: blue;
+    color: white;
+    border: none;
+}
