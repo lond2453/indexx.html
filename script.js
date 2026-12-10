@@ -1,5 +1,4 @@
 
-// Select elements using DOM methods
 const form = document.getElementById("todoForm");
 const taskInput = document.querySelector("#taskInput");
 const taskList = document.getElementById("taskList");
@@ -55,17 +54,25 @@ function handleAddTask(event) {
     editBtn.type = "button";
     editBtn.classList.add("editBtn");
     editBtn.addEventListener("click", function() {
-        const editedTask = document.createElement("span");
-        editedTask.textContent = `Edited: ${taskText.textContent}`;
-        editedTask.style.color = "blue";
-        editedTask.addEventListener("click", function() {
-            const isDone = editedTask.classList.toggle("done");
-            editedTask.style.color = isDone ? "green" : "blue";
-        });
+        const editedValue = window.prompt("Edit task:", taskText.textContent);
+        if (editedValue === null) {
+            return;
+        }
 
+        const updatedText = editedValue.trim();
+        if (updatedText.length < 3) {
+            errorText.textContent = "Task must be at least 3 characters!";
+            return;
+        }
+
+        errorText.textContent = "";
+        const editedTask = createTaskText(updatedText);
+        if (taskText.classList.contains("done")) {
+            editedTask.classList.add("done");
+            editedTask.style.color = "green";
+        }
         li.replaceChild(editedTask, taskText);
         taskText = editedTask;
-        editBtn.disabled = true;
     });
 
     li.appendChild(taskText);
